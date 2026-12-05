@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: medshield, POSTGRES_PASSWORD: medshield, POSTGRES_DB: medshield }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  app:
+    build: .
+    depends_on: [db]
+    environment:
+      DATABASE_URL: postgresql://medshield:medshield@db:5432/medshield
+      MEDSHIELD_DATA_DIR: /data
+    volumes: [appdata:/data]
+    ports: ["8000:8000"]
+volumes: { pgdata: {}, appdata: {} }
